@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Dycutsz - Marcações de Corte de Cabelo & Barbearia</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #111;
+      color: #f5f5f5;
+    }
+    header {
+      background: #000;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    nav a {
+      color: #f5f5f5;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+    nav a:hover {
+      color: #d4af37;
+    }
+    .hero {
+      background: url('https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg') center/cover no-repeat;
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+    }
+    .hero-content {
+      position: relative;
+      max-width: 600px;
+      padding: 20px;
+    }
+    .hero h2 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+    .btn-primary {
+      background: #d4af37;
+      color: #000;
+      padding: 12px 24px;
+      border: none;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .btn-primary:hover {
+      background: #f0c75e;
+    }
+    section {
+      padding: 60px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    section h3 {
+      font-size: 26px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-left: 4px solid #d4af37;
+      padding-left: 10px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #1b1b1b;
+      padding: 20px;
+      border-radius: 6px;
+      border: 1px solid #333;
+    }
+    .card h4 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: #ccc;
+    }
+    .prices-list ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .prices-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #333;
+      font-size: 14px;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .team-member {
+      text-align: center;
+    }
+    .team-member img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 10px;
+      border: 2px solid #d4af37;
+    }
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    form .full-width {
+      grid-column: 1 / -1;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 4px;
+      border: 1px solid #444;
+      background: #111;
+      color: #f5f5f5;
+      font-size: 14px;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    footer {
+      background: #000;
+      padding: 30px 40px;
+      font-size: 14px;
+      color: #aaa;
+    }
+    footer a {
+      color: #d4af37;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .map {
+      width: 100%;
+      min-height: 250px;
+      border: 0;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav {
+        margin-top: 10px;
+      }
+      form {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Dycutsz</h1>
+    <nav>
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#precos">Preços</a>
+      <a href="#equipa">Equipa</a>
+      <a href="#marcacoes">Marcações</a>
+      <a href="#contactos">Contactos</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2>Barbearia & Hair Studio Dycutsz</h2>
+      <p>Estilo, precisão e atitude. Marca já o teu corte ou barba com os melhores profissionais.</p>
+      <a href="#marcacoes" class="btn-primary">Marcar agora</a>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <h3>Sobre o Dycutsz</h3>
+    <p>
+      O <strong>Dycutsz</strong> é um salão moderno especializado em cortes de cabelo, barbearia e cuidados de imagem.
+      Com um ambiente descontraído e urbano, oferecemos uma experiência completa de grooming para homens e mulheres,
+      com foco em qualidade, detalhe e atendimento personalizado.
+    </p>
+  </section>
+
+  <section id="servicos">
+    <h3>Serviços</h3>
+    <div class="services-grid">
+      <div class="card">
+        <h4>Corte masculino</h4>
+        <p>Cortes clássicos e modernos, incluindo fade, undercut e estilos personalizados.</p>
+      </div>
+      <div class="card">
+        <h4>Corte feminino</h4>
+        <p>Cortes atuais, styling e manutenção de comprimento com acabamento profissional.</p>
+      </div>
+      <div class="card">
+        <h4>Barba completa & desenho</h4>
+        <p>Barba alinhada, contornos definidos e acabamento com lâmina.</p>
+      </div>
+      <div class="card">
+        <h4>Fade (low, mid, high)</h4>
+        <p>Graduações perfeitas para um visual limpo e moderno.</p>
+      </div>
+      <div class="card">
+        <h4>Coloração</h4>
+        <p>Coloração, disfarce de brancos e técnicas modernas de cor.</p>
+      </div>
+      <div class="card">
+        <h4>Tratamentos capilares</h4>
+        <p>Hidratação, nutrição e cuidados específicos para o teu tipo de cabelo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="precos">
+    <h3>Preços</h3>
+    <div class="prices-list">
+      <ul>
+        <li><span>Corte masculino</span> <span>€XX</span></li>
+        <li><span>Corte feminino</span> <span>€XX</span></li>
+        <li><span>Barba completa</span> <span>€XX</span></li>
+        <li><span>Desenho de barba</span> <span>€XX</span></li>
+        <li><span>Fade</span> <span>€XX</span></li>
+        <li><span>Coloração</span> <span>€XX</span></li>
+        <li><span>Tratamento capilar</span> <span>€XX</span></li>
+        <li><span>Pacote corte + barba</span> <span>€XX</span></li>
+      </ul>
+      <p style="margin-top:15px; font-size:13px; color:#bbb;">
+        * Os valores podem variar conforme o serviço e o profissional. Confirma sempre no momento da marcação.
+      </p>
+    </div>
+  </section>
+
+  <section id="equipa">
+    <h3>Equipa</h3>
+    <div class="team-grid">
+      <div class="team-member">
+        <img src="https://images.pexels.com/photos/3998429/pexels-photo-3998429.jpeg" alt="Barbeiro 1">
+        <h4>Dy</h4>
+        <p>Barbeiro & Stylist</p>
+      </div>
+      <div class="team-member">
+        <img src="https://images.pexels.com/photos/3993446/pexels-photo-3993446.jpeg" alt="Barbeiro 2">
+        <h4>Alex</h4>
+        <p>Barbeiro especialista em fade</p>
+      </div>
+      <div class="team-member">
+        <img src="https://images.pexels.com/photos/3738341/pexels-photo-3738341.jpeg" alt="Cabeleireira">
+        <h4>Sara</h4>
+        <p>Cabeleireira & Colorista</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="marcacoes">
+    <h3>Marcações online</h3>
+    <p>Escolhe o serviço, o profissional, o dia e a hora. Receberás a confirmação da tua marcação por contacto.</p>
+    <form>
+      <div>
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" name="nome" placeholder="O teu nome" required>
+      </div>
+      <div>
+        <label for="telefone">Contacto telefónico</label>
+        <input type="tel" id="telefone" name="telefone" placeholder="O teu número" required>
+      </div>
+      <div>
+        <label for="servico">Serviço</label>
+        <select id="servico" name="servico" required>
+          <option value="">Seleciona um serviço</option>
+          <option value="corte_masculino">Corte masculino</option>
+          <option value="corte_feminino">Corte feminino</option>
+          <option value="barba_completa">Barba completa</option>
+          <option value="desenho_barba">Desenho de barba</option>
+          <option value="fade">Fade</option>
+          <option value="coloracao">Coloração</option>
+          <option value="tratamento_capilar">Tratamento capilar</option>
+        </select>
+      </div>
+      <div>
+        <label for="profissional">Profissional</label>
+        <select id="profissional" name="profissional">
+          <option value="">Qualquer profissional</option>
+          <option value="dy">Dy</option>
+          <option value="alex">Alex</option>
+          <option value="sara">Sara</option>
+        </select>
+      </div>
+      <div>
+        <label for="data">Data</label>
+        <input type="date" id="data" name="data" required>
+      </div>
+      <div>
+        <label for="hora">Hora</label>
+        <input type="time" id="hora" name="hora" required>
+      </div>
+      <div class="full-width">
+        <label for="observacoes">Observações</label>
+        <textarea id="observacoes" name="observacoes" placeholder="Algum detalhe extra sobre o que pretendes?"></textarea>
+      </div>
+      <div class="full-width">
+        <button type="submit" class="btn-primary">Confirmar marcação</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="contactos">
+    <h3>Contactos & Localização</h3>
+    <div class="contact-info">
+      <div>
+        <p><strong>Morada:</strong><br>Rua Exemplo 123, Lisboa</p>
+        <p><strong>Telefone:</strong><br><a href="tel:+351900000000">+351 900 000 000</a></p>
+        <p><strong>Horário:</strong><br>Segunda a Sábado: 10h - 20h<br>Domingo: Encerrado</p>
+        <p><strong>Redes sociais:</strong><br>
+          <a href="#">Instagram</a> ·
+          <a href="#">Facebook</a>
+        </p>
+      </div>
+      <div>
+        <!-- Substitui o src do iframe pelo mapa real do teu salão -->
+        <iframe
+          class="map"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3111.768692763!2d-9.142685!3d38.722252!2m3!1f0!2f0!3f0!3m2!1spt-PT!2spt!4v0000000000000"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; <span id="ano"></span> Dycutsz Barber & Hair Studio. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    // Atualiza automaticamente o ano no rodapé
+    document.getElementById('ano').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
